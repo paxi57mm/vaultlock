@@ -411,8 +411,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 .ip{will-change:transform,opacity}
 .i-labels text{fill:var(--fg);font-family:var(--f-body);font-size:13px;font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
 .i-lead{fill:none;stroke:var(--fg);stroke-width:1.2;stroke-dasharray:3 3}
-.i-finger{left:59.2%;top:58.5%;opacity:0;transform:translate(-50%,-6%) rotate(-16deg)}
-.i-phone{position:absolute;left:71%;top:58.6%;width:22%;opacity:0;pointer-events:none;z-index:4;transform:translate(-35%,-50%) rotate(-8deg)}
+.i-finger{left:60.9%;top:58.5%;opacity:0;transform:translate(-50%,-6%) rotate(-16deg)}
 .i-phone svg{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 22px rgba(0,0,0,.5))}
 .i-steps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
 .i-steps li{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);transition:color .3s}
@@ -541,7 +540,7 @@ mark{background:linear-gradient(color-mix(in srgb,var(--fg) 26%,transparent),col
       <ol class="i-steps" id="iSteps" aria-label="How VaultLock works">
         <li data-k="0"><span>1</span>Your locker</li>
         <li data-k="1"><span>2</span>Snap it on</li>
-        <li data-k="2"><span>3</span>Finger or phone</li>
+        <li data-k="2"><span>3</span>Touch</li>
         <li data-k="3"><span>4</span>Open</li>
       </ol>
       <h1 id="iCap" aria-live="polite">This is a normal school locker.</h1>
@@ -556,7 +555,7 @@ mark{background:linear-gradient(color-mix(in srgb,var(--fg) 26%,transparent),col
         <div class="cab" id="iCab">
           <div class="interior" aria-hidden="true"><svg viewBox="0 0 284 544" preserveAspectRatio="none"><rect x="0" y="120" width="284" height="8" fill="#2a2f34"/><rect x="30" y="70" width="70" height="50" rx="3" fill="#3d5568"/><rect x="104" y="80" width="40" height="40" rx="3" fill="#6b5a3e"/><rect x="40" y="300" width="22" height="200" rx="3" fill="#2f4f45"/><rect x="64" y="290" width="26" height="210" rx="3" fill="#5a3a3a"/><rect x="92" y="310" width="20" height="190" rx="3" fill="#3a4250"/><path d="M170 160 q30 -20 60 0 v160 q-30 20 -60 0z" fill="#2a3340"/><rect x="0" y="500" width="284" height="44" fill="#15181b"/></svg></div>
           <div class="door" id="iDoor">
-            <svg viewBox="0 0 284 544" overflow="visible" role="img" aria-label="A school locker. The VaultLock device flies in piece by piece and snaps onto the combination lock. A finger touches it and the locker opens, then a phone taps it and the locker opens again.">
+            <svg viewBox="0 0 284 544" overflow="visible" role="img" aria-label="A school locker. The VaultLock device flies in piece by piece and snaps onto the combination lock. A finger touches it, it turns the dial, and the locker opens.">
               <rect width="284" height="544" rx="2" class="s-steel"/>
               <rect x="10" y="10" width="264" height="524" rx="2" fill="none" stroke="var(--steel-edge)" opacity=".6"/>
               <use href="#vents" x="82" y="30"/><use href="#vents" x="82" y="460"/>
@@ -568,25 +567,23 @@ mark{background:linear-gradient(color-mix(in srgb,var(--fg) 26%,transparent),col
               <!-- VaultLock parts (unit-local coords) -->
               <g transform="translate(130 222)">
                 <g id="iGhost" opacity="0"><rect x="-6" y="-6" width="96" height="138" rx="17" fill="none" stroke="var(--scan)" stroke-width="1.2" stroke-dasharray="4 4"/><path d="M-12 8V-12H8M76 -12H96V8M96 118V138H76M8 138H-12V118" fill="none" stroke="var(--scan)" stroke-width="2.4" stroke-linecap="round"/></g>
-                <g class="ip" id="ipClamp"><rect x="-10" y="18" width="104" height="90" rx="8" fill="#23282c" stroke="#4b535a"/><rect x="-10" y="56" width="10" height="14" rx="2" fill="#4b535a"/><rect x="84" y="56" width="10" height="14" rx="2" fill="#4b535a"/></g>
+                <g class="ip" id="ipClamp"><rect x="-10" y="18" width="18" height="90" rx="5" fill="#23282c" stroke="#4b535a"/><rect x="76" y="18" width="18" height="90" rx="5" fill="#23282c" stroke="#4b535a"/><circle cx="-2" cy="30" r="2.2" fill="#6a737b"/><circle cx="-2" cy="96" r="2.2" fill="#6a737b"/><circle cx="86" cy="30" r="2.2" fill="#6a737b"/><circle cx="86" cy="96" r="2.2" fill="#6a737b"/></g>
                 <g class="ip" id="ipRing"><circle cx="42" cy="40" r="32" fill="none" stroke="#c4cad0" stroke-width="3" stroke-dasharray="5 4"/></g>
-                <g class="ip" id="ipShell"><path fill-rule="evenodd" fill="url(#gGraphite)" stroke="#5a636b" stroke-width="1.2" d="M14 0H70A14 14 0 0 1 84 14V112A14 14 0 0 1 70 126H14A14 14 0 0 1 0 112V14A14 14 0 0 1 14 0ZM42 10A30 30 0 1 0 42 70A30 30 0 1 0 42 10Z"/><circle cx="42" cy="40" r="30" fill="none" stroke="#7d868f" stroke-width="1.5"/><path d="M42 8 l-4 -5 h8z" fill="var(--warn)"/></g>
-                <g class="ip" id="ipPad"><g transform="translate(20 77)" id="iFp"><rect width="34" height="38" rx="11" class="fp-pad"/><rect x="3" y="3" width="28" height="32" rx="9" class="fp-ring"/><use href="#fpSym" x="7" y="8" width="20" height="22"/></g></g>
-                <g class="ip" id="ipNfc"><g transform="translate(60 84)" id="iTap"><rect width="18" height="22" rx="5" fill="#2a2f34" stroke="#5a636b"/><use href="#nfcSym" x="2" y="4" width="14" height="14" style="color:#c4cad0"/></g></g>
-                <g class="ip" id="ipLed"><rect x="30" y="119" width="24" height="3" rx="1.5" class="led"/></g>
+                <g class="ip" id="ipShell"><path fill-rule="evenodd" fill="url(#gGraphite)" stroke="#5a636b" stroke-width="1.2" d="M14 0H70A14 14 0 0 1 84 14V112A14 14 0 0 1 70 126H14A14 14 0 0 1 0 112V14A14 14 0 0 1 14 0ZM42 10A30 30 0 1 0 42 70A30 30 0 1 0 42 10Z"/><circle cx="42" cy="40" r="30" fill="#bcd3e6" opacity=".07"/><path d="M20 26 A26 26 0 0 1 46 13" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".22"/><circle cx="42" cy="40" r="30" fill="none" stroke="#7d868f" stroke-width="1.5"/><path d="M42 8 l-4 -5 h8z" fill="var(--warn)"/></g>
+                <g class="ip" id="ipPad"><g transform="translate(25 77)" id="iFp"><rect width="34" height="38" rx="11" class="fp-pad"/><rect x="3" y="3" width="28" height="32" rx="9" class="fp-ring"/><use href="#fpSym" x="7" y="8" width="20" height="22"/></g></g>
+                                <g class="ip" id="ipLed"><rect x="30" y="119" width="24" height="3" rx="1.5" class="led"/></g>
                 <rect id="iPing" x="-8" y="-8" width="100" height="142" rx="18" fill="none" stroke="var(--ok)" stroke-width="2.5" opacity="0"/>
                 <g id="iLabels" opacity="0" class="i-labels">
                   <path d="M12 40 H-36" class="i-lead"/><text x="-42" y="44" text-anchor="end">See-through window</text>
-                  <path d="M20 96 H-36" class="i-lead"/><text x="-42" y="100" text-anchor="end">Fingerprint pad</text>
-                  <path d="M66 112 V140 H-36" class="i-lead"/><text x="-42" y="144" text-anchor="end">Phone tap spot</text>
+                  <path d="M25 96 H-36" class="i-lead"/><text x="-42" y="100" text-anchor="end">Fingerprint pad</text>
+                  <path d="M85 108 V140 H-36" class="i-lead"/><text x="-42" y="144" text-anchor="end">Clamps onto the lock</text>
                 </g>
               </g>
             </svg>
           </div>
         </div>
         <div class="wfinger i-finger" id="iFinger" aria-hidden="true"><svg viewBox="0 0 60 170"><path d="M8 170 V34 a22 22 0 0 1 44 0 V170z" fill="url(#gFinger)"/><path d="M17 26 a13 13 0 0 1 26 0 v16 a6 6 0 0 1 -6 6 h-14 a6 6 0 0 1 -6 -6z" fill="#eef1f3" opacity=".75"/></svg></div>
-        <div class="i-phone" id="iPhone" aria-hidden="true"></div>
-      </div>
+              </div>
     </div>
   </div>
 </section>
@@ -981,18 +978,17 @@ function pinP(sec){ const r = sec.getBoundingClientRect(), top = navB(), total =
 
 /* hero intro: VaultLock flies in and snaps onto the locker, then opens by finger and by phone */
 (() => {
-  const parts = ["ipClamp","ipRing","ipShell","ipPad","ipNfc","ipLed"].map(id => document.getElementById(id));
+  const parts = ["ipClamp","ipRing","ipShell","ipPad","ipLed"].map(id => document.getElementById(id));
   const FROM = [
     "translate(-340px,-40px) rotate(-30deg) scale(1.3)",
     "translate(40px,-360px) rotate(200deg) scale(.6)",
     "translate(380px,30px) rotate(28deg) scale(1.25)",
     "translate(-60px,360px) rotate(-40deg) scale(1.4)",
-    "translate(300px,260px) rotate(60deg) scale(1.5)",
     "translate(0,160px) scale(.2)"
   ];
   parts.forEach(p => { p.style.transformBox = "fill-box"; p.style.transformOrigin = "center"; });
-  const ghost = $("#iGhost"), cab = $("#iCab"), door = $("#iDoor"), dial = $("#iDial"), fp = $("#iFp"), tap = $("#iTap"), ping = $("#iPing"), labels = $("#iLabels");
-  const fing = $("#iFinger"), ph = $("#iPhone"); ph.innerHTML = PHONE;
+  const ghost = $("#iGhost"), cab = $("#iCab"), door = $("#iDoor"), dial = $("#iDial"), fp = $("#iFp"), ping = $("#iPing"), labels = $("#iLabels");
+  const fing = $("#iFinger");
   const cap = $("#iCap"), sub = $("#iSub"), steps = $$("#iSteps li");
   let run = 0, ang = -9*17;
   const wait = (ms, id) => new Promise(r => setTimeout(() => r(id === run), reduce ? 0 : ms));
@@ -1018,15 +1014,15 @@ function pinP(sec){ const r = sec.getBoundingClientRect(), top = navB(), total =
   function reset(){
     parts.forEach((p,i) => { p.getAnimations().forEach(a => a.cancel()); p.style.opacity = 0; p.style.transform = FROM[i]; });
     door.getAnimations().forEach(a => a.cancel()); door.style.transform = "";
-    labels.setAttribute("opacity", 0); ghost.setAttribute("opacity", 0); cls(fp, null); cls(tap, null);
-    fing.style.opacity = 0; ph.style.opacity = 0; setDial(-9*17);
+    labels.setAttribute("opacity", 0); ghost.setAttribute("opacity", 0); cls(fp, null);
+    fing.style.opacity = 0; setDial(-9*17);
   }
   async function play(){
     const id = ++run; reset();
     say(0, "This is a normal school locker.", "It has a combination lock. To open it, you spin the dial to three numbers.");
     if (!reduce) dial.animate([{transform:"rotate(0)"},{transform:"rotate(25deg)"},{transform:"rotate(-15deg)"},{transform:"rotate(0)"}], {duration:1200, delay:500});
     if (!await wait(2600, id)) return;
-    say(1, "VaultLock snaps on top of it.", "It fits right over the lock that's already there. No drilling. No new locker.");
+    say(1, "VaultLock snaps on top of it.", "It clamps over the lock that's already there. No drilling. No new locker.");
     ghost.setAttribute("opacity", 1);
     if (!reduce) ghost.animate([{opacity:0, transform:"scale(1.3)"},{opacity:1, transform:"scale(1)", offset:.5},{opacity:.4},{opacity:1}], {duration:900, easing:"ease-out"});
     if (!await wait(900, id)) return;
@@ -1034,7 +1030,7 @@ function pinP(sec){ const r = sec.getBoundingClientRect(), top = navB(), total =
       const p = parts[i];
       p.style.opacity = 1; p.style.transform = "none";
       if (!reduce) p.animate([{transform:FROM[i], opacity:0, filter:"blur(4px)"},{transform:"none", opacity:1, filter:"blur(0)", offset:.82},{transform:"scale(1.04)", offset:.9},{transform:"none"}], {duration:720, easing:"cubic-bezier(.2,.8,.2,1)"});
-      if (!await wait(i < 4 ? 430 : 300, id)) return;
+      if (!await wait(i < 3 ? 430 : 300, id)) return;
     }
     if (!await wait(450, id)) return;
     ghost.setAttribute("opacity", 0);
@@ -1059,21 +1055,9 @@ function pinP(sec){ const r = sec.getBoundingClientRect(), top = navB(), total =
     swing(true); if (!await wait(1900, id)) return;
     swing(false); if (!await wait(900, id)) return;
     cls(fp, null); await spin(5, 1, 1, 900); if (run !== id) return;
-    say(2, "No finger? Tap your phone.", "Hold your phone next to it, like paying at a store. It works the same way.");
-    ph.style.opacity = 1;
-    if (!reduce) ph.animate([{transform:"translate(160%,-30%) rotate(-20deg)", opacity:0},{transform:"translate(-35%,-50%) rotate(-8deg)", opacity:1}], {duration:800, easing:"cubic-bezier(.2,.8,.2,1)", fill:"forwards"});
-    else ph.style.transform = "translate(-35%,-50%) rotate(-8deg)";
-    if (!await wait(900, id)) return;
-    cls(tap, "scan"); if (!await wait(900, id)) return; cls(tap, "ok");
-    await spin(24, 1, 1, 700); await spin(8, -1, 1, 600); await spin(31, 1, 0, 450);
-    if (run !== id) return;
-    if (!reduce) ph.animate([{transform:"translate(-35%,-50%) rotate(-8deg)", opacity:1},{transform:"translate(160%,-30%) rotate(-20deg)", opacity:0}], {duration:500, fill:"forwards"});
-    ph.style.opacity = 0;
-    swing(true); say(3, "Open.", "Same locker. No numbers to remember.");
-    if (!await wait(1800, id)) return;
-    swing(false); cls(tap, null); if (!await wait(900, id)) return;
+    if (!await wait(600, id)) return;
     steps.forEach(li => li.className = "done");
-    say(4, "Your locker. One touch.", "VaultLock snaps onto the lock you already have. No drilling. No combo to remember. Our goal: open in under a second.");
+    say(4, "Your locker. One touch.", "VaultLock clamps onto the lock you already have. You can still see your dial. Touch to open. Our goal: under a second.");
     steps.forEach(li => li.className = "done");
   }
   $("#iReplay").addEventListener("click", play);
