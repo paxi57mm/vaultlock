@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VaultLock</title>
-<meta name="description" content="VaultLock: a smart locker concept. Open your school locker in under a second. Zero drilling. Zero forgotten combos.">
+<meta name="description" content="VaultLock: a student concept for smart school lockers. Open with a fingerprint or a phone tap. No combo to remember.">
 <meta property="og:title" content="VaultLock">
-<meta property="og:description" content="Open your school locker in under a second. Zero drilling. Zero forgotten combos.">
+<meta property="og:description" content="A student concept for smart school lockers. Fingerprint or phone tap. No combo to remember.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect x='2' y='2' width='22' height='22' rx='5' fill='%230c0e10' stroke='%23eef0f2' stroke-width='1.8'/%3E%3Ccircle cx='13' cy='13' r='5' fill='none' stroke='%23eef0f2' stroke-width='1.8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -70,7 +70,7 @@ button{font:inherit;color:inherit}
 .tnum{font-variant-numeric:tabular-nums}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:46px;padding:0 20px;border-radius:10px;border:1px solid transparent;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;transition:opacity .2s,background .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:46px;padding:0 20px;border-radius:10px;border:1px solid transparent;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;transition:opacity .2s,background .2s,translate .3s cubic-bezier(.2,.7,.2,1)}
 .btn-primary{background:var(--btn-bg);color:var(--btn-fg)}
 .btn-primary:hover{opacity:.88}
 .btn-ghost{border-color:var(--line-2);background:transparent}
@@ -453,6 +453,45 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 
 .hero-copy{position:relative;z-index:2}
 
+/* ===== motion layer ===== */
+/* split headings: each word rises out of a mask */
+[data-split] .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.06em .02em .1em;margin:-.06em -.02em -.1em}
+[data-split] .wi{display:inline-block;transform-origin:50% 100%;will-change:transform,opacity,filter}
+[data-pop],[data-flip],[data-reveal]{will-change:transform,opacity}
+[data-pop]{transform-origin:left center}
+.trip-step[data-pop]{transform-origin:center}
+.fail[data-pop],.qa[data-pop],.cmp-row[data-pop],.ben li[data-pop]{position:relative}
+.fail[data-pop]::before,.qa[data-pop]::before,.cmp-row[data-pop]:not(.head)::before,.ben li[data-pop]::before{content:"";position:absolute;left:-16px;top:18%;bottom:18%;width:3px;border-radius:2px;background:var(--fg);transform:scaleY(var(--f,0));opacity:var(--f,0);transition:none}
+@media (max-width:600px){.fail[data-pop]::before,.qa[data-pop]::before,.cmp-row[data-pop]:not(.head)::before,.ben li[data-pop]::before{left:-10px}}
+mark{background:linear-gradient(color-mix(in srgb,var(--fg) 26%,transparent),color-mix(in srgb,var(--fg) 26%,transparent)) left 88%/var(--hl,100%) 40% no-repeat;color:inherit;padding:0 .08em;border-radius:2px}
+.lede mark{color:var(--fg)}
+
+/* chapter interludes */
+.chap .pin-inner{place-items:center}
+.chap-stage{position:relative;width:100%;height:100%;display:grid;place-items:center;align-content:center;text-align:center;gap:14px;padding-inline:16px}
+.chap-num{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-display);font-stretch:125%;font-weight:900;font-size:clamp(240px,46vw,620px);line-height:1;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--fg) 22%,transparent);pointer-events:none;will-change:transform,opacity}
+.chap-k{position:relative;font-family:var(--f-mono);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);overflow:hidden}
+.chap-k span{display:inline-block}
+.chap-title{position:relative;font-family:var(--f-display);font-stretch:118%;font-weight:840;font-size:clamp(48px,9vw,148px);line-height:.95;letter-spacing:-.03em;white-space:nowrap}
+.chap-title .c{display:inline-block;will-change:transform,opacity}
+.chap-title .sp{display:inline-block;width:.26em}
+.chap-line{position:relative;display:block;width:min(320px,60vw);height:2px;background:var(--fg)}
+.chap-sub{position:relative;font-size:clamp(17px,1.6vw,21px);color:var(--fg-2);margin:0}
+@media (max-width:600px){.chap-title{white-space:normal}}
+
+/* closing marquee */
+.marq{position:absolute;left:0;right:0;top:56px;overflow:hidden;pointer-events:none;opacity:.5}
+.marq-t{white-space:nowrap;font-family:var(--f-display);font-stretch:125%;font-weight:900;text-transform:uppercase;font-size:clamp(56px,9vw,140px);letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.2px color-mix(in srgb,var(--fg) 30%,transparent);will-change:transform}
+.closing{padding-top:200px}
+
+/* cursor follower (mouse only) */
+.cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1.5px solid #fff;mix-blend-mode:difference;pointer-events:none;z-index:200;opacity:0;transition:width .25s,height .25s,margin .25s,background .25s,opacity .3s}
+.cur.on{opacity:1}
+.cur.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:#fff}
+@media (hover:none),(pointer:coarse){.cur{display:none}}
+.idea{transform-style:preserve-3d}
+@media (prefers-reduced-motion:reduce){.cur,.marq{display:none}}
+
 </style>
 </head>
 <body>
@@ -552,18 +591,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   </div>
 </section>
 
+<section class="pin chap" style="height:170vh" aria-label="Chapter 01: The problem">
+  <div class="pin-inner"><div class="chap-stage">
+    <div class="chap-num" aria-hidden="true">01</div>
+    <div class="chap-k" aria-hidden="true"><span>Chapter 01</span></div>
+    <div class="chap-title">The problem</div>
+    <i class="chap-line" aria-hidden="true"></i>
+    <p class="chap-sub">Why are students late?</p>
+  </div></div>
+</section>
+
 <section class="scene before" id="before" data-name="The problem">
   <div class="wrap">
     <div class="tag rise">01 · The problem</div>
-    <h2 class="big rise" style="margin-top:10px">You get 4 minutes<br>between classes.</h2>
+    <h2 class="big" data-split style="margin-top:10px">You get 4 minutes<br>between classes.</h2>
     <div class="trip">
-      <div class="trip-step rise"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6c-7 0-12 5-12 12v9l-4 6h32l-4-6v-9c0-7-5-12-12-12z"/><path d="M20 38a4 4 0 0 0 8 0"/><path d="M6 14c1-3 3-6 6-8M42 14c-1-3-3-6-6-8"/></svg><b>Bell rings</b><span>Class is over</span></div>
+      <div class="trip-step" data-pop><svg data-stroke viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6c-7 0-12 5-12 12v9l-4 6h32l-4-6v-9c0-7-5-12-12-12z"/><path d="M20 38a4 4 0 0 0 8 0"/><path d="M6 14c1-3 3-6 6-8M42 14c-1-3-3-6-6-8"/></svg><b>Bell rings</b><span>Class is over</span></div>
       <div class="trip-line" data-draw></div>
-      <div class="trip-step rise"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="4" width="24" height="40" rx="2"/><path d="M17 10h14M17 13h14M17 16h14"/><circle cx="27" cy="26" r="3"/><path d="M32 22v8"/></svg><b>Your locker</b><span>Grab your stuff</span></div>
+      <div class="trip-step" data-pop><svg data-stroke viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="4" width="24" height="40" rx="2"/><path d="M17 10h14M17 13h14M17 16h14"/><circle cx="27" cy="26" r="3"/><path d="M32 22v8"/></svg><b>Your locker</b><span>Grab your stuff</span></div>
       <div class="trip-line" data-draw></div>
-      <div class="trip-step rise"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="4" width="24" height="40" rx="2"/><rect x="17" y="9" width="14" height="10" rx="1"/><circle cx="31" cy="26" r="1.6"/><path d="M6 44h36"/></svg><b>Next class</b><span>Be there on time</span></div>
+      <div class="trip-step" data-pop><svg data-stroke viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="4" width="24" height="40" rx="2"/><rect x="17" y="9" width="14" height="10" rx="1"/><circle cx="31" cy="26" r="1.6"/><path d="M6 44h36"/></svg><b>Next class</b><span>Be there on time</span></div>
     </div>
-    <p class="lede rise" style="margin-top:40px">Sounds easy. Now watch what a combination lock does to those 4 minutes.</p>
+    <p class="lede" data-pop style="margin-top:40px">Sounds easy. Now watch what a <mark>combination lock</mark> does to those 4 minutes.</p>
   </div>
 </section>
 
@@ -572,7 +621,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <div class="wrap clock-grid">
       <div>
         <div class="tag">01 · The problem</div>
-        <h2 class="mid" style="margin-top:14px">Four minutes.<br>One stubborn dial.</h2>
+        <h2 class="mid" data-split style="margin-top:14px">Four minutes.<br>One stubborn dial.</h2>
         <ol class="clock-tl" id="clockTl">
           <li data-at="0" class="on cur"><span class="m">Bell</span>Class ends</li>
           <li data-at=".25" class="bad"><span class="m">Try 1</span>Overshot the number</li>
@@ -591,10 +640,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   </div>
 </section>
 
+<section class="pin chap" style="height:170vh" aria-label="Chapter 02: Meet VaultLock">
+  <div class="pin-inner"><div class="chap-stage">
+    <div class="chap-num" aria-hidden="true">02</div>
+    <div class="chap-k" aria-hidden="true"><span>Chapter 02</span></div>
+    <div class="chap-title">Meet VaultLock</div>
+    <i class="chap-line" aria-hidden="true"></i>
+    <p class="chap-sub">Two ways to open your locker.</p>
+  </div></div>
+</section>
+
 <section class="pin" id="models" data-name="Models" style="height:220vh">
   <div class="pin-inner">
     <div class="wrap">
-      <div class="split-head" id="splitHead"><div class="tag">02 · Meet VaultLock</div><h2 class="big" style="margin-top:10px">Two ways in.</h2><p class="lede" style="margin:14px auto 0">Two versions. Same goal.</p></div>
+      <div class="split-head" id="splitHead"><div class="tag">02 · Meet VaultLock</div><h2 class="big" data-split style="margin-top:10px">Two ways in.</h2><p class="lede" style="margin:14px auto 0">Two versions. Same goal.</p></div>
       <div class="split">
         <div class="split-side a" id="sideA">
           <svg viewBox="0 0 214 500" aria-hidden="true"><use href="#lockerBody"/><use href="#unitA" x="97" y="228"/></svg>
@@ -640,8 +699,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     <div class="wrap ex-grid">
       <div class="ex-copy">
         <div class="tag" id="xTag">Inside Model A</div>
-        <h2 class="mid">Take it apart.</h2>
-        <p class="lede">Every part, pulled apart.</p>
+        <h2 class="mid" data-split>Take it apart.</h2>
+        <p class="lede">Every part, <mark>pulled apart</mark>.</p>
         <ol class="ex-parts" id="xParts"></ol>
       </div>
       <div class="xstage"><div class="xstack" id="xStack"></div></div>
@@ -652,24 +711,34 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <section class="scene" id="compare" data-name="Compare">
   <div class="wrap">
     <div class="tag rise">02 · Compare</div>
-    <h2 class="big rise" style="margin-top:10px">Same goal.<br>Different path.</h2>
-    <div class="cmp">
-      <div class="cmp-row head rise"><span class="k"></span><b>A</b><b>B</b></div>
-      <div class="cmp-row rise"><span class="k">Unlock</span><span class="v">Fingerprint</span><span class="v">Phone, Wallet*, school ID*</span></div>
-      <div class="cmp-row rise"><span class="k">Mechanism</span><span class="v">Motor turns the dial</span><span class="v">Latch releases</span></div>
-      <div class="cmp-row rise"><span class="k">Install</span><span class="v">Clamp-on, removable</span><span class="v">Hidden inside</span></div>
-      <div class="cmp-row rise"><span class="k">Backup</span><span class="v">Dial by hand</span><span class="v">Manual release</span></div>
+    <h2 class="big" data-split style="margin-top:10px">Same goal.<br>Different path.</h2>
+    <div class="cmp" data-reveal>
+      <div class="cmp-row head" data-pop><span class="k"></span><b>A</b><b>B</b></div>
+      <div class="cmp-row" data-pop><span class="k">Unlock</span><span class="v">Fingerprint</span><span class="v">Phone, Wallet*, school ID*</span></div>
+      <div class="cmp-row" data-pop><span class="k">Mechanism</span><span class="v">Motor turns the dial</span><span class="v">Latch releases</span></div>
+      <div class="cmp-row" data-pop><span class="k">Install</span><span class="v">Clamp-on, removable</span><span class="v">Hidden inside</span></div>
+      <div class="cmp-row" data-pop><span class="k">Backup</span><span class="v">Dial by hand</span><span class="v">Manual release</span></div>
     </div>
     <p class="tag rise" style="margin-top:20px;letter-spacing:.06em;text-transform:none">* Where the school's ID system and phone support it</p>
   </div>
 </section>
 
+<section class="pin chap" style="height:170vh" aria-label="Chapter 03: Try it">
+  <div class="pin-inner"><div class="chap-stage">
+    <div class="chap-num" aria-hidden="true">03</div>
+    <div class="chap-k" aria-hidden="true"><span>Chapter 03</span></div>
+    <div class="chap-title">Try it</div>
+    <i class="chap-line" aria-hidden="true"></i>
+    <p class="chap-sub">Your turn.</p>
+  </div></div>
+</section>
+
 <section class="scene" id="demo" data-name="Demo">
   <div class="wrap demo">
     <div class="tag rise">03 · Try it yourself</div>
-    <h2 class="big rise" style="margin-top:10px">Try it.</h2>
-    <p class="lede rise">Pick a model. Press Unlock.</p>
-    <div class="demo-grid">
+    <h2 class="big" data-split style="margin-top:10px">Try it.</h2>
+    <p class="lede" data-pop>Pick a model. Press <mark>Unlock</mark>.</p>
+    <div class="demo-grid" data-reveal>
       <div class="ctrl">
         <div><h3>Model</h3><div class="seg" role="group" aria-label="Model"><button type="button" id="mA" aria-pressed="true">Model A</button><button type="button" id="mB" aria-pressed="false">Model B</button></div></div>
         <div><h3>Unlock with</h3><div class="methods" id="methods" role="group" aria-label="Unlock method"></div></div>
@@ -699,14 +768,34 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   </div>
 </section>
 
+<section class="pin chap" style="height:170vh" aria-label="Chapter 04: The app">
+  <div class="pin-inner"><div class="chap-stage">
+    <div class="chap-num" aria-hidden="true">04</div>
+    <div class="chap-k" aria-hidden="true"><span>Chapter 04</span></div>
+    <div class="chap-title">The app</div>
+    <i class="chap-line" aria-hidden="true"></i>
+    <p class="chap-sub">Everything on your phone.</p>
+  </div></div>
+</section>
+
 <section class="pin hpin" id="app" data-name="App">
   <div class="pin-inner">
     <div class="wrap app-head">
-      <div><div class="tag">04 · The app</div><h2 class="mid" style="margin-top:10px">Your locker, in your pocket.</h2><p class="lede" style="margin-top:12px">An iPhone app that works with both designs.</p></div>
+      <div><div class="tag">04 · The app</div><h2 class="mid" data-split style="margin-top:10px">Your locker, in your pocket.</h2><p class="lede" style="margin-top:12px">An iPhone app that works with <mark>both designs</mark>.</p></div>
       <div class="hcount"><span id="hNum">01 / 06</span><div class="wbar"><i id="hBar"></i></div></div>
     </div>
     <div class="htrack-wrap"><div class="htrack" id="hTrack"></div></div>
   </div>
+</section>
+
+<section class="pin chap" style="height:170vh" aria-label="Chapter 05: Setup">
+  <div class="pin-inner"><div class="chap-stage">
+    <div class="chap-num" aria-hidden="true">05</div>
+    <div class="chap-k" aria-hidden="true"><span>Chapter 05</span></div>
+    <div class="chap-title">Setup</div>
+    <i class="chap-line" aria-hidden="true"></i>
+    <p class="chap-sub">One time. Eight steps.</p>
+  </div></div>
 </section>
 
 <section class="pin" id="setup" data-name="Setup" style="height:560vh">
@@ -723,73 +812,115 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   </div>
 </section>
 
+<section class="pin chap" style="height:170vh" aria-label="Chapter 06: Safety">
+  <div class="pin-inner"><div class="chap-stage">
+    <div class="chap-num" aria-hidden="true">06</div>
+    <div class="chap-k" aria-hidden="true"><span>Chapter 06</span></div>
+    <div class="chap-title">Safety</div>
+    <i class="chap-line" aria-hidden="true"></i>
+    <p class="chap-sub">What if something goes wrong?</p>
+  </div></div>
+</section>
+
 <section class="scene" id="backup" data-name="Safety">
   <div class="wrap">
     <div class="tag rise">06 · Safety and backup</div>
-    <h2 class="big rise" style="margin-top:10px">Tech fails.<br>You still get in.</h2>
+    <h2 class="big" data-split style="margin-top:10px">Tech fails.<br>You still get in.</h2>
     <div class="fails">
-      <div class="fail rise"><span class="q">Phone dies</span><span class="arr" data-draw></span><span class="a">Backup combination</span></div>
-      <div class="fail rise"><span class="q">Lost school ID</span><span class="arr" data-draw></span><span class="a">Report it. Use phone or finger.</span></div>
-      <div class="fail rise"><span class="q">Finger won't scan</span><span class="arr" data-draw></span><span class="a">Second finger or dial by hand</span></div>
-      <div class="fail rise"><span class="q">3 wrong tries</span><span class="arr" data-draw></span><span class="a">Short cooldown, you're notified</span></div>
-      <div class="fail rise"><span class="q">It jams</span><span class="arr" data-draw></span><span class="a">Manual path, office, support line</span></div>
-      <div class="fail rise"><span class="q">Privacy</span><span class="arr" data-draw></span><span class="a">Matched on device. Signed usage agreement.</span></div>
+      <div class="fail" data-pop><span class="q">Phone dies</span><span class="arr" data-draw></span><span class="a">Backup combination</span></div>
+      <div class="fail" data-pop><span class="q">Lost school ID</span><span class="arr" data-draw></span><span class="a">Report it. Use phone or finger.</span></div>
+      <div class="fail" data-pop><span class="q">Finger won't scan</span><span class="arr" data-draw></span><span class="a">Second finger or dial by hand</span></div>
+      <div class="fail" data-pop><span class="q">3 wrong tries</span><span class="arr" data-draw></span><span class="a">Short cooldown, you're notified</span></div>
+      <div class="fail" data-pop><span class="q">It jams</span><span class="arr" data-draw></span><span class="a">Manual path, office, support line</span></div>
+      <div class="fail" data-pop><span class="q">Privacy</span><span class="arr" data-draw></span><span class="a">Matched on device. Signed usage agreement.</span></div>
     </div>
   </div>
+</section>
+
+<section class="pin chap" style="height:170vh" aria-label="Chapter 07: Why it matters">
+  <div class="pin-inner"><div class="chap-stage">
+    <div class="chap-num" aria-hidden="true">07</div>
+    <div class="chap-k" aria-hidden="true"><span>Chapter 07</span></div>
+    <div class="chap-title">Why it matters</div>
+    <i class="chap-line" aria-hidden="true"></i>
+    <p class="chap-sub">Who wins?</p>
+  </div></div>
 </section>
 
 <section class="scene" id="benefits" data-name="Benefits">
   <div class="wrap">
     <div class="tag rise">07 · Why it matters</div>
-    <h2 class="big rise" style="margin-top:10px">Faster for students.<br>Simple for schools.</h2>
+    <h2 class="big" data-split style="margin-top:10px">Faster for students.<br>Simple for schools.</h2>
     <div class="ben">
-      <div><h3 class="rise">Students</h3><ul><li class="rise">More time between classes</li><li class="rise">Nothing to memorize</li><li class="rise">Your choice of unlock</li></ul></div>
-      <div><h3 class="rise">Schools</h3><ul><li class="rise">Keeps existing locks</li><li class="rise">Removable retrofit</li><li class="rise">Works with school IDs*</li></ul></div>
+      <div><h3 class="rise">Students</h3><ul><li data-pop>More time between classes</li><li data-pop>Nothing to memorize</li><li data-pop>Your choice of unlock</li></ul></div>
+      <div><h3 class="rise">Schools</h3><ul><li data-pop>Keeps existing locks</li><li data-pop>Removable retrofit</li><li data-pop>Works with school IDs*</li></ul></div>
     </div>
     <p class="tag rise" style="margin-top:20px;letter-spacing:.06em;text-transform:none">* Where the school's ID system supports it</p>
   </div>
 </section>
 
+<section class="pin chap" style="height:170vh" aria-label="Chapter 08: What's next">
+  <div class="pin-inner"><div class="chap-stage">
+    <div class="chap-num" aria-hidden="true">08</div>
+    <div class="chap-k" aria-hidden="true"><span>Chapter 08</span></div>
+    <div class="chap-title">What's next</div>
+    <i class="chap-line" aria-hidden="true"></i>
+    <p class="chap-sub">Where this could go.</p>
+  </div></div>
+</section>
+
 <section class="scene" id="ideas" data-name="Ideas">
   <div class="wrap">
     <div class="tag rise">08 · What's next</div>
-    <h2 class="big rise" style="margin-top:10px">Ideas we're exploring.</h2>
+    <h2 class="big" data-split style="margin-top:10px">Ideas we're exploring.</h2>
     <div class="ideas">
-      <div class="idea rise"><span class="lv c"><i></i>Early concept</span><h3>Wrong-try cooldown</h3></div>
-      <div class="idea rise"><span class="lv c"><i></i>Early concept</span><h3>Phone proximity</h3></div>
-      <div class="idea rise"><span class="lv"><i></i>Exploring</span><h3>Dual latch</h3></div>
-      <div class="idea rise"><span class="lv"><i></i>Exploring</span><h3>Latch pusher</h3></div>
-      <div class="idea rise"><span class="lv"><i></i>Exploring</span><h3>Voice add-on</h3></div>
-      <div class="idea rise"><span class="lv e"><i></i>Experimental</span><h3>"Help" command</h3></div>
-      <div class="idea rise"><span class="lv e"><i></i>Experimental</span><h3>Stress sensing</h3><p>Unproven. Needs research.</p></div>
-      <div class="idea rise"><span class="lv"><i></i>Exploring</span><h3>Access pause</h3></div>
+      <div class="idea" data-flip><span class="lv c"><i></i>Early concept</span><h3>Wrong-try cooldown</h3></div>
+      <div class="idea" data-flip><span class="lv c"><i></i>Early concept</span><h3>Phone proximity</h3></div>
+      <div class="idea" data-flip><span class="lv"><i></i>Exploring</span><h3>Dual latch</h3></div>
+      <div class="idea" data-flip><span class="lv"><i></i>Exploring</span><h3>Latch pusher</h3></div>
+      <div class="idea" data-flip><span class="lv"><i></i>Exploring</span><h3>Voice add-on</h3></div>
+      <div class="idea" data-flip><span class="lv e"><i></i>Experimental</span><h3>"Help" command</h3></div>
+      <div class="idea" data-flip><span class="lv e"><i></i>Experimental</span><h3>Stress sensing</h3><p>Unproven. Needs research.</p></div>
+      <div class="idea" data-flip><span class="lv"><i></i>Exploring</span><h3>Access pause</h3></div>
     </div>
   </div>
+</section>
+
+<section class="pin chap" style="height:170vh" aria-label="Chapter 09: Questions">
+  <div class="pin-inner"><div class="chap-stage">
+    <div class="chap-num" aria-hidden="true">09</div>
+    <div class="chap-k" aria-hidden="true"><span>Chapter 09</span></div>
+    <div class="chap-title">Questions</div>
+    <i class="chap-line" aria-hidden="true"></i>
+    <p class="chap-sub">The ones everyone asks.</p>
+  </div></div>
 </section>
 
 <section class="scene" id="faq" data-name="Questions">
   <div class="wrap">
     <div class="tag rise">09 · Quick answers</div>
-    <h2 class="big rise" style="margin-top:10px">Still wondering?</h2>
+    <h2 class="big" data-split style="margin-top:10px">Still wondering?</h2>
     <div class="qas">
-      <div class="qa rise"><b>Is it a real product?</b><p>It's a concept our team designed. The demo and app screens show how it would work.</p></div>
-      <div class="qa rise"><b>Do I still have a combination?</b><p>Yes. It stays as a backup if your phone dies or a scan fails.</p></div>
-      <div class="qa rise"><b>Does it damage the locker?</b><p>Model A clamps on with no drilling. Model B mounts inside.</p></div>
-      <div class="qa rise"><b>Is it secure?</b><p>Only enrolled fingers, phones or IDs open it. Three wrong tries trigger a short pause.</p></div>
+      <div class="qa" data-pop><b>Is it a real product?</b><p>It's a concept our team designed. The demo and app screens show how it would work.</p></div>
+      <div class="qa" data-pop><b>Do I still have a combination?</b><p>Yes. It stays as a backup if your phone dies or a scan fails.</p></div>
+      <div class="qa" data-pop><b>Does it damage the locker?</b><p>Model A clamps on with no drilling. Model B mounts inside.</p></div>
+      <div class="qa" data-pop><b>Is it secure?</b><p>Only enrolled fingers, phones or IDs open it. Three wrong tries trigger a short pause.</p></div>
     </div>
   </div>
 </section>
 
 <section class="scene closing" id="closing" data-name="End">
+  <div class="marq" aria-hidden="true"><div class="marq-t" id="marq">Touch · Tap · Open · Touch · Tap · Open · Touch · Tap · Open · Touch · Tap · Open ·</div></div>
   <div class="wrap">
     <div class="tag rise" style="margin-bottom:18px">VaultLock · Smart locks for school lockers</div>
-    <h2 class="rise">Open up.</h2>
+    <h2 data-split>Open up.</h2>
     <div class="hero-cta"><a class="btn btn-primary" href="#demo">Try the demo</a><a class="btn btn-ghost" href="#top">Back to top</a></div>
-    <div class="lrow" id="lRow"></div>
+    <div class="lrow" id="lRow" data-reveal></div>
     <p class="lnote">Tap a locker. Only the VaultLock ones open without a combo.</p>
   </div>
 </section>
 </main>
+<div class="cur" id="cur" aria-hidden="true"></div>
 
 <footer><div class="wrap"><span>VaultLock · student concept project</span><span>Concept in development. Speeds and compatibility are design goals, not test results.</span></div></footer>
 
@@ -942,7 +1073,7 @@ function pinP(sec){ const r = sec.getBoundingClientRect(), top = navB(), total =
     if (!await wait(1800, id)) return;
     swing(false); cls(tap, null); if (!await wait(900, id)) return;
     steps.forEach(li => li.className = "done");
-    say(4, "Your locker. Open in under a second.", "VaultLock snaps onto the lock you already have. Open it with your fingerprint or your phone. Zero drilling. Zero forgotten combos.");
+    say(4, "Your locker. One touch.", "VaultLock snaps onto the lock you already have. No drilling. No combo to remember. Our goal: open in under a second.");
     steps.forEach(li => li.className = "done");
   }
   $("#iReplay").addEventListener("click", play);
@@ -1077,7 +1208,7 @@ const SCREENS = {
   status: () => `${sbar}<div class="app"><div><div class="sub">Locker 214 · B Hall</div><h4>My Locker</h4></div><div class="acard" style="padding:18px 14px"><div class="ring" style="color:${col()}">${lockIco(APP.locked)}</div><div class="state-lbl" style="color:${col()}">${APP.locked ? "LOCKED &amp; SCRAMBLED" : "UNLOCKED"}</div></div><button class="abtn" data-act="scramble" type="button">${APP.locked ? "Simulate unlock" : "Scramble now"}</button><div class="alist"><div class="it"><span class="dot" style="background:#41b97b"></span><div class="grow">Device connected<small>Battery good</small></div></div></div></div>${tab("Locker")}`,
   scramble: () => `${sbar}<div class="app"><div><div class="sub">Locker 214</div><h4>Remote Scramble</h4></div><div class="acard" style="justify-items:center;padding:22px 14px"><div style="width:120px;height:120px;border-radius:50%;border:2px solid ${col()};display:grid;place-items:center"><svg viewBox="-50 -50 100 100" width="98" height="98"><g class="rdial"><use href="#dialSym" x="-50" y="-50" width="100" height="100"/></g></svg></div><div class="state-lbl" style="color:${col()}">${APP.locked ? "LOCKED &amp; SCRAMBLED" : "UNLOCKED · 3 MIN"}</div></div><button class="abtn" data-act="scramble" type="button">${APP.locked ? "Simulate unlock" : "Scramble now"}</button></div>${tab("Locker")}`,
   combo: () => `${sbar}<div class="app"><div><div class="sub">Backup</div><h4>Combination</h4></div><div class="acard" style="justify-items:center;padding:24px 14px;gap:16px"><div style="display:flex;gap:8px;font-family:var(--f-mono);font-size:28px" data-digits>•• – •• – ••</div><button class="abtn sec2" type="button" data-act="reveal" style="width:auto;padding:9px 16px">Reveal with Face ID</button></div><div class="alist"><div class="it"><div class="grow">Stored on this iPhone</div></div><div class="it"><div class="grow">For when tech fails</div></div></div></div>${tab("Locker")}`,
-  pair: () => `${sbar}<div class="app"><div><div class="sub">Setup</div><h4>Devices</h4></div><div class="acard"><div style="display:flex;justify-content:space-between"><b>VaultLock Model A</b><span style="font-size:11px;color:#41b97b">Paired</span></div><div class="sub">Locker 214</div></div><div class="alist">${[["Fingerprint",1],["Apple Wallet pass",0],["School ID (NFC)",0],["Face ID confirm",0]].map(([t,o]) => `<div class="it"><div class="grow">${t}</div><span class="tog${o?" on":""}" data-act="tog" role="switch" aria-checked="${!!o}" tabindex="0"></span></div>`).join("")}</div></div>${tab("Settings")}`,
+  pair: () => `${sbar}<div class="app"><div><div class="sub">Setup</div><h4>Devices</h4></div><div class="acard"><div style="display:flex;justify-content:space-between"><b>VaultLock Model B</b><span style="font-size:11px;color:#41b97b">Paired</span></div><div class="sub">Locker 214</div></div><div class="alist">${[["Phone tap",1],["Apple Wallet pass (goal)",0],["School ID (NFC)",0],["Face ID confirm",0]].map(([t,o]) => `<div class="it"><div class="grow">${t}</div><span class="tog${o?" on":""}" data-act="tog" role="switch" aria-checked="${!!o}" tabindex="0"></span></div>`).join("")}</div></div>${tab("Settings")}`,
   history: () => `${sbar}<div class="app"><div><div class="sub">Locker 214</div><h4>History</h4></div><div class="alist">${APP.locked ? '<div class="it"><span class="dot" style="background:#41b97b"></span><div class="grow">Remote scramble</div><em>Now</em></div>' : ""}<div class="it"><span class="dot" style="background:#e2a23a"></span><div class="grow">Unlocked<small>Fingerprint</small></div><em>10:42</em></div><div class="it"><span class="dot" style="background:#e2574c"></span><div class="grow">Failed attempt</div><em>10:42</em></div><div class="it"><span class="dot" style="background:#41b97b"></span><div class="grow">Scrambled</div><em>8:12</em></div><div class="it"><span class="dot" style="background:#e2a23a"></span><div class="grow">Unlocked<small>Fingerprint</small></div><em>8:04</em></div></div></div>${tab("History")}`,
   alerts: () => `${sbar}<div class="app"><div><div class="sub">Notifications</div><h4>Alerts</h4></div>${APP.locked ? '<div class="acard"><b>Locker secured</b><div class="sub">Remote scramble finished.</div></div>' : '<div class="acard"><b>Locker left open</b><div class="sub">Open for 3 minutes. Tap to scramble.</div></div>'}<div class="acard"><b>Unlock paused</b><div class="sub">3 failed attempts. Not you? Tell the office.</div></div><div class="acard"><b>Battery low</b><div class="sub">Replace soon.</div></div></div>${tab("Alerts")}`
 };
@@ -1140,7 +1271,7 @@ function updRise(){
     const t = ease(clamp((H * 1.0 - top) / (H * .2)));
     r.style.opacity = t.toFixed(3); r.style.transform = t >= 1 ? "" : `translateY(${((1-t)*48).toFixed(1)}px)`;
   }
-  for (const a of $$("[data-draw]")) { const top = a.getBoundingClientRect().top; a.style.transform = `scaleX(${ease(clamp((H*.85 - top) / (H*.2))).toFixed(3)})`; }
+  for (const a of $$("[data-draw]")) { const r = a.getBoundingClientRect(), v = ease(clamp((H*.85 - r.top) / (H*.2))).toFixed(3); a.style.transform = r.height > r.width ? `scaleY(${v})` : `scaleX(${v})`; }
 }
 
 /* dots active */
@@ -1327,6 +1458,241 @@ if (document.fonts) document.fonts.ready.then(() => { sizeH(); req(); });
   document.addEventListener("click", e => { if (e.target.closest && e.target.closest('a[href^="#"]')) S.on = false; });
 })();
 
+})();
+
+/* ===== Motion layer =====
+   Everything here is scrubbed by scroll position, so it plays forward and backward.
+   - [data-split]  headings: words rise out of a mask, staggered
+   - [data-pop]    readable lines: slide in, then the line nearest the middle of the screen pops forward
+   - [data-flip]   cards flip up in 3D; tilt toward the mouse
+   - [data-reveal] panels open from a rounded clip
+   - [data-stroke] icons draw their outlines
+   - mark          highlighter sweeps under key words
+   - .chap         chapter interludes: giant number flies through, title letters assemble then scatter
+   - velocity skew, closing marquee, tag text decode, cursor ring, magnetic buttons */
+(() => {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const seg = (p, a, b) => clamp((p - a) / (b - a));
+const lerp = (a, b, t) => a + (b - a) * t;
+const eo = t => 1 - Math.pow(1 - t, 3);
+const ei = t => t * t * t;
+const eio = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const nav = $(".nav");
+const navH = () => nav ? nav.getBoundingClientRect().bottom : 60;
+const set = (o, k, v) => { if (o["_" + k] !== v) { o["_" + k] = v; o.style[k] = v; } };   // write only on change
+
+/* ---------- build: split headings into words ---------- */
+function splitWords(h){
+  const cl = h.cloneNode(true); cl.querySelectorAll("br").forEach(br => br.replaceWith(" ")); h.setAttribute("aria-label", cl.textContent.replace(/\s+/g, " ").trim());
+  const frag = document.createDocumentFragment();
+  const addText = txt => txt.split(/(\s+)/).forEach(t => {
+    if (!t) return;
+    if (/^\s+$/.test(t)) { frag.appendChild(document.createTextNode(" ")); return; }
+    const w = document.createElement("span"); w.className = "w"; w.setAttribute("aria-hidden", "true");
+    const i = document.createElement("span"); i.className = "wi"; i.textContent = t;
+    w.appendChild(i); frag.appendChild(w);
+  });
+  [...h.childNodes].forEach(n => n.nodeType === 3 ? addText(n.textContent) : frag.appendChild(n.cloneNode(true)));
+  h.textContent = ""; h.appendChild(frag);
+}
+
+/* ---------- build: chapter titles into letters (grouped by word so lines never break mid-word) ---------- */
+function splitChars(el){
+  const txt = el.textContent.trim(); el.setAttribute("aria-label", txt); el.textContent = "";
+  const cs = [];
+  txt.split(" ").forEach((word, wi) => {
+    if (wi) { const sp = document.createElement("span"); sp.className = "sp"; sp.setAttribute("aria-hidden", "true"); el.appendChild(sp); }
+    const g = document.createElement("span"); g.style.cssText = "display:inline-block;white-space:nowrap"; g.setAttribute("aria-hidden", "true");
+    [...word].forEach(ch => { const c = document.createElement("span"); c.className = "c"; c.textContent = ch; g.appendChild(c); cs.push(c); });
+    el.appendChild(g);
+  });
+  return cs;
+}
+
+const heads = $$("[data-split]").map(h => { splitWords(h); return { h, ws: $$(".wi", h) }; });
+const chaps = $$(".chap").map(sec => ({ sec, num: $(".chap-num", sec), k: $(".chap-k span", sec), cs: splitChars($(".chap-title", sec)), line: $(".chap-line", sec), sub: $(".chap-sub", sec) }));
+
+if (reduce) return;   // static, fully visible layout for reduced motion
+
+const pops = $$("[data-pop]");
+const flips = $$("[data-flip]").map((e, i, a) => ({ e, col: i % 4, tx: 0, ty: 0, cx: 0, cy: 0 }));
+const reveals = $$("[data-reveal]");
+const marks = $$("mark");
+const strokes = $$("[data-stroke]").map(svg => ({ svg, ps: $$("path,rect,circle,line,polyline", svg).map(p => {
+  let L = 120; try { L = Math.ceil(p.getTotalLength()) + 1; } catch (e) {}
+  p.style.strokeDasharray = L; p.style.strokeDashoffset = L; return [p, L];
+}) }));
+const wraps = $$("main > section.scene > .wrap");
+const marq = $("#marq"), closing = $("#closing");
+
+/* ---------- updaters ---------- */
+function updHeads(H){
+  for (const o of heads) {
+    const r = o.h.getBoundingClientRect();
+    const t = clamp((H * .96 - r.top) / (H * .36)), n = o.ws.length;
+    if (t === o._t) continue; o._t = t;
+    o.ws.forEach((w, i) => {
+      const s = (i / Math.max(1, n)) * .45, k = eo(seg(t, s, s + .55));
+      set(w, "transform", k >= 1 ? "none" : `translate3d(0,${((1 - k) * 105).toFixed(1)}%,0) rotate(${((1 - k) * 7).toFixed(2)}deg)`);
+      set(w, "opacity", k.toFixed(3));
+      set(w, "filter", k >= 1 ? "none" : `blur(${((1 - k) * 8).toFixed(1)}px)`);
+    });
+  }
+}
+
+function updPops(H){
+  for (const e of pops) {
+    const r = e.getBoundingClientRect();
+    if (r.bottom < -80 || r.top > H + 80) continue;
+    const t = eo(clamp((H * .98 - r.top) / (H * .24)));
+    const c = r.top + r.height / 2, d = Math.abs(c - H * .5) / (H * .5);
+    const f = e.classList.contains("head") || e.classList.contains("lede") ? 1 : eio(1 - clamp((d - .1) / .5));
+    set(e, "transform", `translate3d(0,${((1 - t) * 56).toFixed(1)}px,0) scale(${(.965 + .05 * f).toFixed(4)})`);
+    set(e, "opacity", (t * (.42 + .58 * f)).toFixed(3));
+    const fv = (f * t).toFixed(3); if (e._f !== fv) { e._f = fv; e.style.setProperty("--f", fv); }
+  }
+}
+
+let settling = false;
+function updFlips(H){
+  for (const o of flips) {
+    const r = o.e.getBoundingClientRect();
+    o.cx = lerp(o.cx, o.tx, .18); o.cy = lerp(o.cy, o.ty, .18);
+    if (Math.abs(o.cx - o.tx) > .05 || Math.abs(o.cy - o.ty) > .05) settling = true;
+    if (r.bottom < -80 || r.top > H + 80) continue;
+    const t = eo(clamp((H * 1.0 - r.top - o.col * H * .05) / (H * .32)));
+    set(o.e, "transform", `perspective(900px) translate3d(0,${((1 - t) * 70).toFixed(1)}px,0) rotateX(${((1 - t) * -58 + o.cx).toFixed(2)}deg) rotateY(${o.cy.toFixed(2)}deg)`);
+    set(o.e, "opacity", t.toFixed(3));
+  }
+}
+
+function updReveals(H){
+  for (const e of reveals) {
+    const r = e.getBoundingClientRect();
+    if (r.bottom < -80 || r.top > H + 80) continue;
+    const t = eo(clamp((H * 1.02 - r.top) / (H * .5))), u = 1 - t;
+    set(e, "clipPath", t >= .999 ? "none" : `inset(${(u * 16).toFixed(2)}% ${(u * 12).toFixed(2)}% ${(u * 16).toFixed(2)}% ${(u * 12).toFixed(2)}% round ${(u * 32).toFixed(1)}px)`);
+    set(e, "transform", t >= .999 ? "none" : `scale(${lerp(.93, 1, t).toFixed(4)})`);
+  }
+}
+
+function updMarks(H){
+  for (const m of marks) {
+    const t = eio(clamp((H * .78 - m.getBoundingClientRect().top) / (H * .18)));
+    const v = (t * 100).toFixed(1) + "%"; if (m._hl !== v) { m._hl = v; m.style.setProperty("--hl", v); }
+  }
+}
+
+function updStrokes(H){
+  for (const o of strokes) {
+    const t = eio(clamp((H * .94 - o.svg.getBoundingClientRect().top) / (H * .3)));
+    o.ps.forEach(([p, L]) => set(p, "strokeDashoffset", (L * (1 - t)).toFixed(1)));
+  }
+}
+
+function updChaps(H){
+  const N = navH();
+  for (const o of chaps) {
+    const r = o.sec.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > H) continue;
+    const q = clamp((H - r.top) / (r.height + H - N));
+    // giant number: grows in, then flies through the camera
+    const nIn = eo(seg(q, .1, .4)), nOut = ei(seg(q, .55, .82));
+    set(o.num, "transform", `scale(${(lerp(.55, 1, nIn) * lerp(1, 5.5, nOut)).toFixed(4)})`);
+    set(o.num, "opacity", (nIn * (1 - nOut)).toFixed(3));
+    // "Chapter 0X" label slides up out of its mask
+    const kIn = eo(seg(q, .2, .36)), kOut = seg(q, .56, .68);
+    set(o.k, "transform", `translate3d(0,${((1 - kIn) * 110 - kOut * 110).toFixed(1)}%,0)`);
+    // title letters assemble, hold, then scatter outward
+    const n = o.cs.length, mid = (n - 1) / 2, ex = ei(seg(q, .57, .78));
+    o.cs.forEach((c, i) => {
+      const s = .2 + (i / Math.max(1, n)) * .14, k = eo(seg(q, s, s + .12));
+      const x = (i - mid) * ex * 26, y = (1 - k) * 70 - ex * 40, rot = (1 - k) * 14 + (i - mid) * ex * 2.4;
+      set(c, "transform", `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${rot.toFixed(2)}deg)`);
+      set(c, "opacity", (k * (1 - ex)).toFixed(3));
+    });
+    set(o.line, "transform", `scaleX(${(eo(seg(q, .32, .46)) * (1 - eo(seg(q, .55, .68)))).toFixed(4)})`);
+    const sIn = eo(seg(q, .38, .5)), sOut = seg(q, .56, .7);
+    set(o.sub, "opacity", (sIn * (1 - sOut)).toFixed(3));
+    set(o.sub, "transform", `translate3d(0,${((1 - sIn) * 18 - sOut * 18).toFixed(1)}px,0)`);
+  }
+}
+
+let lastY = scrollY, vel = 0;
+function updSkew(){
+  const dy = scrollY - lastY; lastY = scrollY;
+  vel = lerp(vel, dy, .22);
+  if (Math.abs(vel) < .05) vel = 0; else settling = true;
+  const sk = clamp(vel * .07, -2.2, 2.2), v = Math.abs(sk) < .02 ? "" : `skewY(${sk.toFixed(3)}deg)`;
+  for (const w of wraps) set(w, "transform", v);
+}
+
+function updMarq(H){
+  if (!marq) return;
+  const r = closing.getBoundingClientRect();
+  if (r.bottom < 0 || r.top > H) return;
+  set(marq, "transform", `translate3d(${(-(H - r.top) * .45).toFixed(1)}px,0,0)`);
+}
+
+/* ---------- cursor ring + magnetic buttons (mouse only) ---------- */
+const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+const cur = $("#cur"); let mx = -100, my = -100, cx = -100, cy = -100, cOn = false;
+if (fine && cur) {
+  addEventListener("pointermove", e => {
+    if (e.pointerType !== "mouse") return;
+    mx = e.clientX; my = e.clientY;
+    if (!cOn) { cOn = true; cx = mx; cy = my; cur.classList.add("on"); }
+    cur.classList.toggle("big", !!(e.target.closest && e.target.closest("a,button,.lk,label,[role=switch]")));
+    kick();
+  }, { passive: true });
+  document.documentElement.addEventListener("mouseleave", () => { cOn = false; cur.classList.remove("on"); });
+  $$(".btn").forEach(b => {
+    b.addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; const r = b.getBoundingClientRect(); b.style.translate = `${((e.clientX - r.left - r.width / 2) * .22).toFixed(1)}px ${((e.clientY - r.top - r.height / 2) * .32).toFixed(1)}px`; });
+    b.addEventListener("pointerleave", () => { b.style.translate = ""; });
+  });
+  flips.forEach(o => {
+    o.e.addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; const r = o.e.getBoundingClientRect(); o.tx = -((e.clientY - r.top) / r.height - .5) * 12; o.ty = ((e.clientX - r.left) / r.width - .5) * 14; kick(); });
+    o.e.addEventListener("pointerleave", () => { o.tx = 0; o.ty = 0; kick(); });
+  });
+}
+function updCursor(){
+  if (!cOn) return;
+  cx = lerp(cx, mx, .28); cy = lerp(cy, my, .28);
+  if (Math.abs(cx - mx) > .3 || Math.abs(cy - my) > .3) settling = true;
+  set(cur, "transform", `translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0)`);
+}
+
+/* ---------- tag decode: mono labels resolve from random glyphs when they appear ---------- */
+const GL = "01/<>_-=+#";
+function decode(el){
+  const fin = el.textContent, t0 = performance.now(), D = 650;
+  const f = now => {
+    const p = clamp((now - t0) / D), n = Math.floor(p * fin.length);
+    let s = fin.slice(0, n);
+    for (let i = n; i < fin.length; i++) s += /[\s·]/.test(fin[i]) ? fin[i] : GL[(Math.random() * GL.length) | 0];
+    el.textContent = p < 1 ? s : fin;
+    if (p < 1) requestAnimationFrame(f);
+  };
+  requestAnimationFrame(f);
+}
+const tio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { tio.unobserve(e.target); decode(e.target); } }), { threshold: .8 });
+$$(".tag").filter(t => !t.id && !t.children.length && !t.closest(".hero") && !/^\*/.test(t.textContent.trim())).forEach(t => tio.observe(t));
+
+/* ---------- loop ---------- */
+let queued = false;
+function frame(){
+  queued = false; settling = false;
+  const H = innerHeight;
+  updChaps(H); updHeads(H); updPops(H); updFlips(H); updReveals(H); updMarks(H); updStrokes(H); updSkew(); updMarq(H); updCursor();
+  if (settling) kick();
+}
+function kick(){ if (!queued) { queued = true; requestAnimationFrame(frame); } }
+addEventListener("scroll", kick, { passive: true });
+addEventListener("resize", () => { heads.forEach(o => o._t = -1); kick(); });
+frame();
+if (document.fonts) document.fonts.ready.then(() => { heads.forEach(o => o._t = -1); kick(); });
 })();
 
 </script>
